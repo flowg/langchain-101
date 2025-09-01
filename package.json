@@ -26,5 +26,9 @@
   "workspaces": [
     "apps/*"
   ],
-  "dependencies": {}
+  "dependencies": {
+    "@langchain/core": "^0.3.72",
+    "@langchain/mistralai": "^0.2.1",
+    "langchain": "^0.3.31"
+  }
 }
