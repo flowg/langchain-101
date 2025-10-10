@@ -14,9 +14,7 @@
       "options": {
         "platform": "node",
         "outputPath": "apps/tuto-01-chats-and-prompts/dist",
-        "format": [
-          "cjs"
-        ],
+        "format": ["esm"],
         "bundle": false,
         "main": "apps/tuto-01-chats-and-prompts/src/main.ts",
         "tsConfig": "apps/tuto-01-chats-and-prompts/tsconfig.app.json",
