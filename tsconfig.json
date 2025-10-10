@@ -2,5 +2,12 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./apps/tuto-01-chats-and-prompts"
+    },
+    {
+      "path": "./apps/tuto-02-semantic-search-engine"
+    }
+  ]
 }

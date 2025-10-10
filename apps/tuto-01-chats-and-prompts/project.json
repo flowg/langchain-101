@@ -1,0 +1,98 @@
+{
+  "name": "@langchain-101/tuto-01-chats-and-prompts",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/tuto-01-chats-and-prompts/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "platform": "node",
+        "outputPath": "apps/tuto-01-chats-and-prompts/dist",
+        "format": ["esm"],
+        "bundle": false,
+        "main": "apps/tuto-01-chats-and-prompts/src/main.ts",
+        "tsConfig": "apps/tuto-01-chats-and-prompts/tsconfig.app.json",
+        "assets": [
+          "apps/tuto-01-chats-and-prompts/src/assets"
+        ],
+        "esbuildOptions": {
+          "sourcemap": true,
+          "outExtension": {
+            ".js": ".js"
+          }
+        }
+      },
+      "configurations": {
+        "development": {},
+        "production": {
+          "esbuildOptions": {
+            "sourcemap": false,
+            "outExtension": {
+              ".js": ".js"
+            }
+          }
+        }
+      }
+    },
+    "prune-lockfile": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": true,
+      "executor": "@nx/js:prune-lockfile",
+      "outputs": [
+        "{workspaceRoot}/apps/tuto-01-chats-and-prompts/dist/package.json",
+        "{workspaceRoot}/apps/tuto-01-chats-and-prompts/dist/package-lock.json"
+      ],
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "copy-workspace-modules": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": true,
+      "outputs": [
+        "{workspaceRoot}/apps/tuto-01-chats-and-prompts/dist/workspace_modules"
+      ],
+      "executor": "@nx/js:copy-workspace-modules",
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "prune": {
+      "dependsOn": [
+        "prune-lockfile",
+        "copy-workspace-modules"
+      ],
+      "executor": "nx:noop"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "buildTarget": "@langchain-101/tuto-01-chats-and-prompts:build",
+        "runBuildTargetDependencies": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "@langchain-101/tuto-01-chats-and-prompts:build:development"
+        },
+        "production": {
+          "buildTarget": "@langchain-101/tuto-01-chats-and-prompts:build:production"
+        }
+      }
+    }
+  }
+}
