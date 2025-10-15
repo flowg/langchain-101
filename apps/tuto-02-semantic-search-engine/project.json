@@ -15,7 +15,7 @@
         "platform": "node",
         "outputPath": "apps/tuto-02-semantic-search-engine/dist",
         "format": [
-          "cjs"
+          "esm"
         ],
         "bundle": false,
         "main": "apps/tuto-02-semantic-search-engine/src/main.ts",
